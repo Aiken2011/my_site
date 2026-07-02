@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Активное долголетие: простой каталог мероприятий, прогулок, занятий и встреч для людей старшего возраста."
+    />
+    <title>Активное долголетие</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Активное долголетие, на главную">
+        <span class="brand-mark" aria-hidden="true">АД</span>
+        <span>
+          <strong>Активное долголетие</strong>
+          <small>мероприятия рядом с вами</small>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Основная навигация">
+        <a href="#catalog">Мероприятия</a>
+        <a href="#favorites">Избранное</a>
+        <a href="#admin">Организатору</a>
+      </nav>
+
+      <div class="top-actions">
+        <a class="call-link" href="tel:+78005553535">Позвонить нам</a>
+        <button class="icon-button" id="fontToggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">A+</span>
+          <span class="button-text">Крупнее</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero page-view" id="homeView" aria-labelledby="homeTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Для людей 60+</p>
+          <h1 id="homeTitle">Найдите занятие по душе рядом с домом</h1>
+          <p>
+            Прогулки, спорт, творчество, встречи и лекции с понятной информацией:
+            когда, где, сколько стоит и как добраться.
+          </p>
+          <form class="search-box" role="search" aria-label="Поиск мероприятий">
+            <label for="heroSearch">Что хотите найти?</label>
+            <div class="search-row">
+              <input id="heroSearch" type="search" placeholder="Например: зарядка, хор, район" />
+              <button type="submit">Найти</button>
+            </div>
+          </form>
+          <div class="hero-actions">
+            <a class="primary-link" href="#catalog">Показать ближайшие</a>
+            <a class="secondary-link" href="tel:+78005553535">Помочь по телефону</a>
+          </div>
+        </div>
+        <picture class="hero-media">
+          <img src="assets/hero-activity.svg" alt="Люди старшего возраста гуляют в парке и общаются" />
+        </picture>
+      </section>
+
+      <section class="section-band page-view" id="categoryView" aria-labelledby="categoryTitle">
+        <div class="section-head">
+          <p class="eyebrow">Выберите направление</p>
+          <h2 id="categoryTitle">Крупные понятные разделы</h2>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section class="catalog page-view" id="catalogView" aria-labelledby="catalogTitle">
+        <div class="section-head catalog-head">
+          <div>
+            <p class="eyebrow">Каталог</p>
+            <h2 id="catalogTitle">Ближайшие мероприятия</h2>
+          </div>
+          <p id="resultCount" class="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="filter-panel" aria-label="Фильтры мероприятий">
+          <label class="wide-field" for="catalogSearch">Поиск по названию, району или адресу</label>
+          <input id="catalogSearch" class="wide-field" type="search" placeholder="Введите слово для поиска" />
+
+          <fieldset>
+            <legend>Тип активности</legend>
+            <div class="choice-row" id="typeFilters"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Нагрузка</legend>
+            <div class="choice-row" id="levelFilters"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Дата</legend>
+            <div class="choice-row" id="dateFilters"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Стоимость</legend>
+            <div class="choice-row" id="priceFilters"></div>
+          </fieldset>
+
+          <button class="plain-button" id="clearFilters" type="button">Сбросить фильтры</button>
+        </div>
+
+        <div class="event-grid" id="eventGrid"></div>
+      </section>
+
+      <section class="detail page-view hidden" id="detailView" aria-labelledby="detailTitle"></section>
+
+      <section class="section-band page-view hidden" id="favoritesView" aria-labelledby="favoritesTitle">
+        <div class="section-head">
+          <p class="eyebrow">Сохранённое</p>
+          <h2 id="favoritesTitle">Избранные мероприятия</h2>
+        </div>
+        <div class="event-grid" id="favoritesGrid"></div>
+      </section>
+
+      <section class="admin page-view hidden" id="adminView" aria-labelledby="adminTitle">
+        <div class="section-head">
+          <p class="eyebrow">Простая админ-панель</p>
+          <h2 id="adminTitle">Добавить или изменить мероприятие</h2>
+        </div>
+
+        <form class="admin-form" id="adminForm">
+          <input type="hidden" id="adminId" />
+          <label>
+            Название
+            <input id="adminTitleInput" required />
+          </label>
+          <label>
+            Тип
+            <select id="adminTypeInput" required></select>
+          </label>
+          <label>
+            Дата и время
+            <input id="adminDateInput" type="datetime-local" required />
+          </label>
+          <label>
+            Район
+            <input id="adminDistrictInput" required />
+          </label>
+          <label>
+            Адрес
+            <input id="adminAddressInput" required />
+          </label>
+          <label>
+            Стоимость
+            <input id="adminPriceInput" required placeholder="Бесплатно или 300 руб." />
+          </label>
+          <label>
+            Нагрузка
+            <select id="adminLevelInput" required></select>
+          </label>
+          <label class="admin-wide">
+            Краткое описание
+            <textarea id="adminDescriptionInput" rows="4" required></textarea>
+          </label>
+          <div class="admin-actions admin-wide">
+            <button type="submit">Сохранить</button>
+            <button class="plain-button" id="resetAdminForm" type="button">Очистить</button>
+          </div>
+        </form>
+
+        <div class="admin-list" id="adminList" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog id="signupDialog" aria-labelledby="signupTitle">
+      <form method="dialog" class="signup-form" id="signupForm">
+        <button class="dialog-close" value="cancel" aria-label="Закрыть">×</button>
+        <h2 id="signupTitle">Записаться на мероприятие</h2>
+        <p id="signupEventName"></p>
+        <label>
+          Ваше имя
+          <input id="signupName" required autocomplete="name" />
+        </label>
+        <label>
+          Телефон
+          <input id="signupPhone" required autocomplete="tel" inputmode="tel" placeholder="+7 ___ ___-__-__" />
+        </label>
+        <label class="checkbox-label">
+          <input id="signupHelp" type="checkbox" />
+          Нужна помощь с сопровождением или транспортом
+        </label>
+        <label class="checkbox-label">
+          <input id="signupConsent" type="checkbox" required />
+          Я согласен на обработку телефона для связи по записи
+        </label>
+        <button type="submit">Записаться</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
